@@ -112,7 +112,7 @@ public struct SMaterialShader
 [SchemaStruct(TigerStrategy.MARATHON, "C6868080", 0x18)]
 public struct STextureTag
 {
-    public uint TextureIndex;
+    public uint TextureIndex; // now always 33? The same across all textures in the array since they switched to bindless
 
     [SchemaField(0x8, TigerStrategy.MARATHON, Tag64 = true)]
     public Texture Texture;

@@ -942,6 +942,9 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
                 case 4158276887: // Sentinel
                     skeleHash = MarathonRunnerSkeletons.Sentinel;
                     break;
+                case 12145552: // Bishop
+                    skeleHash = MarathonRunnerSkeletons.Bishop;
+                    break;
             }
         }
 

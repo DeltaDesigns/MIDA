@@ -209,17 +209,17 @@ public struct SMapLights
 }
 
 
-[SchemaStruct(TigerStrategy.MARATHON, 0x80808556, 0x100)] // 56858080
+[SchemaStruct(TigerStrategy.MARATHON, 0x80808556, 0x130)] // 56858080
 public struct SMapLightCollection
 {
-    [SchemaField(0x60, TigerStrategy.MARATHON)]
+    [SchemaField(0x90, TigerStrategy.MARATHON)]
     public Matrix4x4 LightToWorld;
     // Techniques between
 
-    [SchemaField(0xC4, TigerStrategy.MARATHON)]
+    [SchemaField(0xF4, TigerStrategy.MARATHON)]
     public Material Shading;
 
-    [SchemaField(0xD0, TigerStrategy.MARATHON)]
+    [SchemaField(0x100, TigerStrategy.MARATHON)]
     public Tag<S80808691> BufferData;
     public Tag<S80808691> BufferData2;
 }

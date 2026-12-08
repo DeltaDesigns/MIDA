@@ -113,15 +113,17 @@ public partial class MaterialView : UserControl, INotifyPropertyChanged
         List<MaterialViewer_TextureDetail> items = new();
         await Task.Run(() =>
         {
+            int texIndex = -1; // temp? Using this index since they switched to bindless textures, all texture indicies are the same in the material
             foreach (STextureTag tex in shader.EnumerateTextures())
             {
+                texIndex++;
                 if (tex.Texture is null)
                     continue;
 
                 items.Add(new MaterialViewer_TextureDetail
                 {
                     Hash = $"{tex.Texture.Hash}",
-                    Index = $"Index: {tex.TextureIndex}",
+                    Index = $"Index: {texIndex}",
                     Type = $"Colorspace: {(tex.Texture.IsSrgb() ? "Srgb" : "Non-Color")}",
                     Dimension = $"Dimension: {EnumExtensions.GetEnumDescription(tex.Texture.GetDimension())}",
                     Format = $"Format: {tex.Texture.TagData.GetFormat()}",

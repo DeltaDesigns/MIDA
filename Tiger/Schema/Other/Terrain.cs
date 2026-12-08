@@ -226,20 +226,18 @@ public struct STerrain
     public Vector4 Unk20;
     public Vector4 Unk30;
 
-    [SchemaField(0x50, TigerStrategy.MARATHON)]
+    [SchemaField(0x48, TigerStrategy.MARATHON)]
     public DynamicArray<SMeshGroup> MeshGroups;
 
     public VertexBuffer Vertices1;
     public VertexBuffer Vertices2;
     public IndexBuffer Indices1;
-    public Material Unk6C;
-    public Material Unk70;
 
-    [SchemaField(0x78, TigerStrategy.MARATHON)]
+    [SchemaField(0x70, TigerStrategy.MARATHON)]
     public DynamicArray<STerrainPart> StaticParts;
-    public VertexBuffer Vertices3;
-    public VertexBuffer Vertices4;
-    public IndexBuffer Indices2;
+    //public VertexBuffer Vertices3; // unknown what these are for
+    //public VertexBuffer Vertices4;
+    //public IndexBuffer Indices2;
 }
 
 [SchemaStruct(TigerStrategy.MARATHON, "8080856C", 0x60)]

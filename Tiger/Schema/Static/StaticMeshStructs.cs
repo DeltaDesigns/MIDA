@@ -45,10 +45,14 @@ public struct SStaticMeshData
 {
     public long FileSize;
     public DynamicArray<SStaticMeshMaterialAssignment> MaterialAssignments;
+
+    // bunch of shorts added here (0x18) for unknown reasons
+
+    [SchemaField(0x30)]
     public DynamicArray<SStaticMeshPart> Parts;
     public DynamicArray<SStaticMeshBuffers> Meshes;
 
-    [SchemaField(0x40, TigerStrategy.MARATHON)]
+    [SchemaField(0x50, TigerStrategy.MARATHON)]
     public Vector4 ModelTransform;
     public float TexcoordScale;
     public Vector2 TexcoordTranslation;

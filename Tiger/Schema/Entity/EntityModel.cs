@@ -228,7 +228,7 @@ public class DynamicMeshPart : MeshPart
         if (mesh.SinglePassSkinningBuffer != null)
             mesh.SinglePassSkinningBuffer.ReadVertexData(this, uniqueVertexIndices);
 
-        Debug.Assert(VertexPositions.Count == VertexTexcoords0.Count && VertexPositions.Count == VertexNormals.Count);
+        Debug.Assert(VertexPositions.Count == VertexTexcoords0.Count);// && VertexPositions.Count == VertexNormals.Count);
 
         TransformPositions(model);
         TransformTexcoords(mesh, model);

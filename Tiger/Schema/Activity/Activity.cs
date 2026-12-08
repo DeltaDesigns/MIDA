@@ -64,7 +64,7 @@ namespace Tiger.Schema.Activity.MARATHON
         public IEnumerable<Bubble> EnumerateBubbles()
         {
             var stringContainer = _tag.Destination.TagData.StringContainer;
-            foreach (var mapEntry in _tag.Unk50)
+            foreach (var mapEntry in _tag.Unk60)
             {
                 foreach (var mapReference in mapEntry.MapReferences)
                 {
@@ -88,7 +88,7 @@ namespace Tiger.Schema.Activity.MARATHON
         public IEnumerable<ActivityEntities> EnumerateActivityEntities(FileHash UnkActivity = null)
         {
             var stringContainer = _tag.Destination.TagData.StringContainer;
-            foreach (var entry in _tag.Unk50)
+            foreach (var entry in _tag.Unk60)
             {
                 foreach (var resource in entry.Unk18)
                 {

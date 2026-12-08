@@ -53,7 +53,7 @@ public struct S8080BADB  // Entity resource
 public struct S80808678
 {
     [SchemaField(0x28, TigerStrategy.MARATHON)]
-    public DynamicArray<S8080BACC> Unk38;
+    public DynamicArray<S8080BACC> Unk28;
 
     [SchemaField(0x234, TigerStrategy.MARATHON)]
     public EntityModel Model;
@@ -62,10 +62,10 @@ public struct S80808678
     public DynamicArrayUnloaded<SExternalMaterialMapEntry> ExternalMaterialsMap;
 
     [SchemaField(0x3F8, TigerStrategy.MARATHON)]
-    public DynamicArrayUnloaded<SInt16> Unk408;
+    public DynamicArrayUnloaded<SInt16> Unk3F8;
 
     [SchemaField(0x408, TigerStrategy.MARATHON)]
-    public DynamicArrayUnloaded<S80808682> Unk418;
+    public DynamicArrayUnloaded<S80808682> Unk408;
 
     [SchemaField(0x418, TigerStrategy.MARATHON)]
     public DynamicArrayUnloaded<SMaterialHash> ExternalMaterials;
@@ -220,6 +220,7 @@ public struct S8080AF42
 public struct SEntityModel  // Entity model
 {
     public long FileSize;
+
     [SchemaField(0x10)]
     public DynamicArrayUnloaded<SEntityModelMesh> Meshes;
 
@@ -249,10 +250,10 @@ public struct SEntityModelMesh
     ///     - Start = part_range_per_render_stage[stage]
     ///     - End = part_range_per_render_stage[stage + 1]
 
-    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 26)] // ArraySizeConst being the number of elements
+    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 27)] // ArraySizeConst being the number of elements
     public short[] PartRangePerRenderStage;
 
-    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 25)]
+    [SchemaField(TigerStrategy.MARATHON, ArraySizeConst = 26)]
     public byte[] InputLayoutPerRenderStage;
 
     public Range GetRangeForStage(int stage)
@@ -419,7 +420,7 @@ public struct S8080AE34
 [SchemaStruct(TigerStrategy.MARATHON, 0x80809F51, 0x390)] // 519F8080
 public struct S80809F51
 {
-    [SchemaField(0x200)]
+    [SchemaField(0x220)]
     public DynamicArray<S8080B66E> Array1;
     public DynamicArray<S8080B66E> Array2;
 }
@@ -494,12 +495,12 @@ public struct SMapCubemapResource // Dataresource for cubemaps
     [SchemaField(0x110, TigerStrategy.MARATHON)]
     public Vector4 CubemapRotation;
 
-    [SchemaField(0x1C8, TigerStrategy.MARATHON)]
+    [SchemaField(0x1D0, TigerStrategy.MARATHON)]
     public Texture CubemapTexture;
 
-    [SchemaField(0x1D0, TigerStrategy.MARATHON)]
+    [SchemaField(0x1D8, TigerStrategy.MARATHON)]
     public Texture CubemapIBLTexture; //Sometype of reflection tint texture idk
-    public Tag Unk1D4; // 80807F5B, seems to hold colors?
+    //public Tag Unk1D4; // 80807F5B, seems to hold colors?
 }
 
 [SchemaStruct(TigerStrategy.MARATHON, 0x8080B1A5, 0x190)] // A5B18080
@@ -691,7 +692,7 @@ public struct S80803287
 [SchemaStruct(TigerStrategy.MARATHON, 0x80803288, 0x750)] // 88328080 Ent resource 0x18
 public struct S80803288
 {
-    [SchemaField(0x6E8, Tag64 = true), NoLoad]
+    [SchemaField(0x700, Tag64 = true), NoLoad]
     public Entity Entity;
 }
 

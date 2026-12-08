@@ -32,7 +32,7 @@ public class EntityModelParent : EntityComponent
     // materials, 8109A271 to test
     public ModelPermutation? GetModelPermutations()
     {
-        if (Reader.Unk408.Count == 0 || Reader.Unk418.Count == 0)
+        if (Reader.Unk3F8.Count == 0 || Reader.Unk408.Count == 0)
             return null;
 
         var config = new ModelPermutation();
@@ -48,7 +48,7 @@ public class EntityModelParent : EntityComponent
         //    }
         //}
 
-        foreach (var u0 in Reader.Unk38)
+        foreach (var u0 in Reader.Unk28)
         {
             foreach (var pair in u0.Unk8)
             {
@@ -59,9 +59,9 @@ public class EntityModelParent : EntityComponent
             }
         }
 
-        for (int i = 0; i < Reader.Unk418.Count; i++)
+        for (int i = 0; i < Reader.Unk408.Count; i++)
         {
-            var u = Reader.Unk418[GetReader(), i];
+            var u = Reader.Unk408[GetReader(), i];
             if (u.Unk02 < 0)
                 continue;
 
@@ -69,12 +69,12 @@ public class EntityModelParent : EntityComponent
             int end = start + (int)u.Unk00;
             var keysMap = new Dictionary<uint, uint>();
 
-            if (end >= Reader.Unk408.Count)
+            if (end >= Reader.Unk3F8.Count)
                 continue;
 
             for (int j = start; j < end; j++)
             {
-                var m = Reader.Unk38[Reader.Unk408[GetReader(), j].Value];
+                var m = Reader.Unk28[Reader.Unk3F8[GetReader(), j].Value];
                 keysMap[m.Unk8[0].SwitchKey] = m.Unk8[0].Value;
             }
 

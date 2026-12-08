@@ -19,15 +19,16 @@ public struct SActivity
     [SchemaField(0x20, Tag64 = true)]
     public Tag<S8080B383> Destination;  // S8080B383
 
-    [SchemaField(0x40, TigerStrategy.MARATHON)]
-    public DynamicArray<S80808926> Unk40; // unsure if exists in marathon atm
-    public DynamicArray<S8080AB3E> Unk50;
+    //[SchemaField(0x40, TigerStrategy.MARATHON)]
+    //public DynamicArray<S80808926> Unk40; // unsure if exists in marathon atm
 
-    [SchemaField(0x60, TigerStrategy.MARATHON)]
-    public TigerHash Unk60;
-    public FileHash Unk64;  // an entity thing
+    [SchemaField(0x60)]
+    public DynamicArray<S8080AB3E> Unk60;
 
-    [SchemaField(0x68, TigerStrategy.MARATHON, Tag64 = true)]
+    [SchemaField(0x74)]
+    public FileHash Unk74;  // an entity thing
+
+    [SchemaField(0x78, TigerStrategy.MARATHON, Tag64 = true)]
     public Tag AmbientActivity;
 }
 

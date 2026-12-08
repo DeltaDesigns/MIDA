@@ -117,12 +117,15 @@ namespace Tiger.Schema.Shaders
                 }
 
                 psCB.Textures = new();
+                int psTexIndex = -1; // temp? Using this index since they switched to bindless textures, all texture indicies are the same in the material
+
                 foreach (STextureTag texture in Pixel.EnumerateTextures())
                 {
+                    psTexIndex++;
                     if (texture.Texture is null)
                         continue;
 
-                    psCB.Textures.TryAdd((int)texture.TextureIndex, new()
+                    psCB.Textures.TryAdd(psTexIndex, new()
                     {
                         Hash = texture.Texture.Hash,
                         Colorspace = texture.Texture.IsSrgb() ? "sRGB" : "Non-Color",
@@ -189,12 +192,15 @@ namespace Tiger.Schema.Shaders
                 }
 
                 vsCB.Textures = new();
+                int vsTexIndex = -1;
+
                 foreach (STextureTag texture in Vertex.EnumerateTextures())
                 {
+                    vsTexIndex++;
                     if (texture.Texture is null)
                         continue;
 
-                    vsCB.Textures.TryAdd((int)texture.TextureIndex, new()
+                    vsCB.Textures.TryAdd(vsTexIndex, new()
                     {
                         Hash = texture.Texture.Hash,
                         Colorspace = texture.Texture.IsSrgb() ? "Srgb" : "Non-Color",

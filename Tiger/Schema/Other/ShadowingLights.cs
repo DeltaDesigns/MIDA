@@ -133,15 +133,15 @@ public struct SMapShadowingLightResource
 [SchemaStruct(TigerStrategy.MARATHON, "80808557", 0x120)]
 public struct SMapShadowingLight
 {
-    [SchemaField(0x60, TigerStrategy.MARATHON)]
+    [SchemaField(0x90, TigerStrategy.MARATHON)]
     public Matrix4x4 LightToWorld;
     public Vector4 Distance; // Unsure but only W is used?
 
-    [SchemaField(0xC0, TigerStrategy.MARATHON)]
+    [SchemaField(0xF0, TigerStrategy.MARATHON)]
     public float FarPlane;
     public float HalfFOV; // * 2, radians->degrees
 
-    [SchemaField(0xD4, TigerStrategy.MARATHON)]
+    [SchemaField(0x104, TigerStrategy.MARATHON)]
     public FileHash Shading;
     //public Material Shading_Shadowing;
     //public Material Volumetric;
@@ -149,7 +149,7 @@ public struct SMapShadowingLight
     //public Material Lightprobe;
     //public Material Lightprobe_Shadowing;
 
-    [SchemaField(0xEC, TigerStrategy.MARATHON)]
+    [SchemaField(0x11C, TigerStrategy.MARATHON)]
     public Tag<S80808691> BufferData;
     public Tag<S80808691> BufferData2;
 }

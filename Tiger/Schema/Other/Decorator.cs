@@ -158,8 +158,10 @@ public struct SDecorator
     public DynamicArray<SInt32> Unk28;
     public DynamicArray<SInt32> Unk38;
     public Tag<S8080858B> BufferData;
-    public Tag<SOcclusionBounds> OcculusionBounds;
-    public DynamicArray<SInt32> Unk50;
+
+    // they added some vertex buffers between here for something
+    //public Tag<SOcclusionBounds> OcculusionBounds; // obsolete now?
+    //public DynamicArray<SInt32> Unk50;
 }
 
 [SchemaStruct(TigerStrategy.MARATHON, 0x80808598, 0x4)] // 98858080
@@ -205,9 +207,7 @@ public struct SBA6C8080
 public struct S8080858B
 {
     public ulong Size;
-    public TigerHash Unk08;
-    public TigerHash UnkC;
-    public int Unk10;
+    [SchemaField(0xC)]
     public Tag<S80808586> Unk14;
     public VertexBuffer InstanceBuffer;
     [NoLoad]

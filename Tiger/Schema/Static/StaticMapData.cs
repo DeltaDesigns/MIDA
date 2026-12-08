@@ -157,17 +157,18 @@ public struct SStaticMeshInstanceMap
 public struct SBubbleParent
 {
     public long FileSize;
+
+    [SchemaField(0x8, Tag64 = true)]
     public Tag<SBubbleDefinition> ChildMapReference;
 
-    [SchemaField(0x18, TigerStrategy.MARATHON)]
+    [SchemaField(0x20, TigerStrategy.MARATHON)]
     public StringHash MapName;
-    public int Unk1C;
 
-    [SchemaField(0x40, TigerStrategy.MARATHON)]
-    public DynamicArray<SB2B08080> Unk40;
+    [SchemaField(0x48, TigerStrategy.MARATHON)]
+    public DynamicArray<SB2B08080> Unk48;
 
-    [SchemaField(TigerStrategy.MARATHON, Tag64 = true)]
-    public Tag Unk50;  // some kind of parent thing, very strange weird idk
+    //[SchemaField(TigerStrategy.MARATHON, Tag64 = true)]
+    //public Tag Unk50;  // some kind of parent thing, very strange weird idk
 
 }
 
