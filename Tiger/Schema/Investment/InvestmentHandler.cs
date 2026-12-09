@@ -1012,7 +1012,7 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
 
                 scene.AddEntity(entity, dynamicParts, boneNodes);
                 entity.SaveMaterialsFromParts(scene, dynamicParts);
-                entity.SaveTexturePlates(savePath);
+                entity.SaveVariantMaterials(scene);
 
                 Tiger.Exporters.Exporter.Get().Export(savePath);
             }
@@ -1063,6 +1063,7 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
         var mainWepParts = mainWep.Load(ExportDetailLevel.MostDetailed);
         scene.AddEntity(mainWep, mainWepParts, patternEnt.Skeleton.GetBoneNodes());
         mainWep.SaveMaterialsFromParts(scene, mainWepParts);
+        mainWep.SaveVariantMaterials(scene);
 
         ExportShader(mainWep, scene.Name, savePath);
 
@@ -1155,6 +1156,7 @@ public class Investment : Strategy.LazyStrategistSingleton<Investment>
 
             scene.AddEntity(entity, dynamicParts, boneNodes);
             entity.SaveMaterialsFromParts(scene, dynamicParts);
+            entity.SaveVariantMaterials(scene);
         }
 
         Tiger.Exporters.Exporter.Get().Export(savePath);

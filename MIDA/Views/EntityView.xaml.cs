@@ -96,7 +96,6 @@ public partial class EntityView : UserControl
             if (exportType == ExportTypeFlag.Full)
             {
                 entity.SaveMaterialsFromParts(scene, dynamicParts);
-                entity.SaveTexturePlates(savePath);
             }
 
             Tiger.Exporters.Exporter.Get().Export(savePath ?? null); // 'temp' fix for file in-use crash

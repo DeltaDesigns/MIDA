@@ -149,23 +149,54 @@ public class Entity : Tag<SEntity>
         }
     }
 
-    public void SaveTexturePlates(string saveDirectory)
+    public void SaveVariantMaterials(ExporterScene scene)
     {
-        //if (ModelParentResource is null)
-        //    return;
+        if (!_loaded)
+            Load();
 
-        //Directory.CreateDirectory($"{saveDirectory}/Textures/");
-        //var parentResource = (S78868080)ModelParentResource.TagData.Unk18.GetValue(ModelParentResource.GetReader());
-
-        //if (parentResource.TexturePlates is null)
-        //    return;
-
-        //var rsrc = parentResource.TexturePlates.TagData;
-        //rsrc.AlbedoPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_albedo");
-        //rsrc.NormalPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_normal");
-        //rsrc.GStackPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_gstack");
-        //rsrc.DyemapPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_dyemap");
+        AddExternalMaterials(scene, ModelParent, isPhysics: false);
+        AddExternalMaterials(scene, PhysicsModelParent, isPhysics: true);
     }
+
+    private static void AddExternalMaterials(ExporterScene scene, EntityComponent? parentResource, bool isPhysics)
+    {
+        if (parentResource is null)
+            return;
+
+        using TigerReader reader = parentResource.GetReader();
+        var mats = isPhysics
+            ? ((S80808655)parentResource.GetUnk18(reader)).ExternalMaterials
+            : ((S80808678)parentResource.GetUnk18(reader)).ExternalMaterials;
+
+        if (mats.Count == 0)
+            return;
+
+        foreach (var entry in mats.Enumerate(reader))
+        {
+            if (entry.Material is null)
+                continue;
+
+            scene.Materials.Add(new ExportMaterial(entry.Material));
+        }
+    }
+
+    //public void SaveTexturePlates(string saveDirectory)
+    //{
+    //if (ModelParentResource is null)
+    //    return;
+
+    //Directory.CreateDirectory($"{saveDirectory}/Textures/");
+    //var parentResource = (S78868080)ModelParentResource.TagData.Unk18.GetValue(ModelParentResource.GetReader());
+
+    //if (parentResource.TexturePlates is null)
+    //    return;
+
+    //var rsrc = parentResource.TexturePlates.TagData;
+    //rsrc.AlbedoPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_albedo");
+    //rsrc.NormalPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_normal");
+    //rsrc.GStackPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_gstack");
+    //rsrc.DyemapPlate?.SavePlatedTexture($"{saveDirectory}/Textures/{Hash}_dyemap");
+    //}
 
     private readonly object _lock = new();
     public bool HasGeometry()

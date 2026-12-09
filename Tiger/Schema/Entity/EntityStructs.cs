@@ -85,44 +85,44 @@ public struct S80808655
     public DynamicArrayUnloaded<SMaterialHash> ExternalMaterials;
 }
 
-// TODO Remove
-#region Texture Plates
+// Afaik texture plates dont exist anywhere in marathon, keeping just in case 
+//#region Texture Plates
 
-/// <summary>
-/// Texture plate header that stores all the texture plates used for the EntityModel.
-/// </summary>
-[SchemaStruct(TigerStrategy.MARATHON, "1C6E8080", 0x38)]
-public struct S1C6E8080
-{
-    public long FileSize;
+///// <summary>
+///// Texture plate header that stores all the texture plates used for the EntityModel.
+///// </summary>
+//[SchemaStruct(TigerStrategy.MARATHON, "1C6E8080", 0x38)]
+//public struct S1C6E8080
+//{
+//    public long FileSize;
 
-    [SchemaField(0x28, TigerStrategy.MARATHON)]
-    public TexturePlate AlbedoPlate;
-    public TexturePlate NormalPlate;
-    public TexturePlate GStackPlate;
-    public TexturePlate DyemapPlate;
-}
+//    [SchemaField(0x28, TigerStrategy.MARATHON)]
+//    public TexturePlate AlbedoPlate;
+//    public TexturePlate NormalPlate;
+//    public TexturePlate GStackPlate;
+//    public TexturePlate DyemapPlate;
+//}
 
-/// <summary>
-/// Texture plate that stores the data for placing textures on a canvas.
-/// </summary>
-[SchemaStruct(TigerStrategy.MARATHON, "919E8080", 0x20)]
-public struct S919E8080
-{
-    public long FileSize;
-    [SchemaField(0x10)]
-    public DynamicArrayUnloaded<S939E8080> PlateTransforms;
-}
+///// <summary>
+///// Texture plate that stores the data for placing textures on a canvas.
+///// </summary>
+//[SchemaStruct(TigerStrategy.MARATHON, "919E8080", 0x20)]
+//public struct S919E8080
+//{
+//    public long FileSize;
+//    [SchemaField(0x10)]
+//    public DynamicArrayUnloaded<S939E8080> PlateTransforms;
+//}
 
-[SchemaStruct(TigerStrategy.MARATHON, "939E8080", 0x14)]
-public struct S939E8080
-{
-    public Texture Texture;
-    public IntVector2 Translation;
-    public IntVector2 Scale;
-}
+//[SchemaStruct(TigerStrategy.MARATHON, "939E8080", 0x14)]
+//public struct S939E8080
+//{
+//    public Texture Texture;
+//    public IntVector2 Translation;
+//    public IntVector2 Scale;
+//}
 
-#endregion
+//#endregion
 
 [SchemaStruct(TigerStrategy.MARATHON, 0x80808681, 0xC)] // 81868080
 public struct SExternalMaterialMapEntry
