@@ -1,5 +1,18 @@
 [
     {
+        "version": "0.6.4",
+        "date": "12-09-2026",
+        "changes": [
+            {
+                "title": "Fixes",
+                "notes": [
+                    "Fixes for Symbiosis",
+                    "Gear such as implants and cores now export all their variant textures. (Holdover until a proper implementation)"
+                ]
+            }
+        ]
+    },
+    {
         "version": "0.6.0",
         "date": "06-10-2026",
         "changes": [
