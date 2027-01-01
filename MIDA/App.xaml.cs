@@ -15,7 +15,7 @@ namespace MIDA;
 /// </summary>
 public partial class App : Application
 {
-    public static ApplicationVersion CurrentVersion = new("0.6.4");
+    public static ApplicationVersion CurrentVersion = new("0.6.5");
 
     private void Application_Startup(object sender, StartupEventArgs e)
     {

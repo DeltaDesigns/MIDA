@@ -587,9 +587,9 @@ public struct S808035B4
 [SchemaStruct(TigerStrategy.MARATHON, 0x808035B7, 0x590)] // B7358080, component 0x18
 public struct S808035B7
 {
-    [SchemaField(0x340)]
+    [SchemaField(0x360)]
     public StringHash Name;
-    [SchemaField(0x350, Tag64 = true)]
+    [SchemaField(0x370, Tag64 = true)]
     public LocalizedStrings Container;
 }
 
